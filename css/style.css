@@ -15,7 +15,7 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 104px; /* clears the sticky top bar */ }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { transition: none !important; transform: none !important; opacity: 1 !important; }
@@ -54,10 +54,17 @@ mark { background: var(--accent); color: var(--text); padding: 0 6px; border-rad
 
 /* ---- top bar ---- */
 .topbar {
-  max-width: var(--inset);
-  margin: 0 auto;
-  padding: 0 40px;
-  min-height: 96px;
+  /* a floating white card; its padding keeps the links on the page's edges */
+  position: sticky;
+  top: 16px;
+  width: calc(100% - 32px);
+  max-width: calc(var(--inset) - 32px);
+  margin: 16px auto;
+  padding: 0 23px; /* + 1px border */
+  min-height: 64px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -67,7 +74,6 @@ mark { background: var(--accent); color: var(--text); padding: 0 6px; border-rad
   font-size: 16px;
   line-height: 1.4;
   letter-spacing: 0.0175em;
-  position: relative;
   z-index: 10;
 }
 .brand { display: flex; align-items: center; gap: 4px; }
@@ -426,31 +432,36 @@ main.cs { max-width: var(--column); }
 /* art page */
 main.gallery { max-width: var(--inset); }
 /* gallery wall: each row fills the width at one height, pieces keep their own
-   proportions (--r is width / height), so rows of 2, 3 and 4 vary in scale */
+   proportions (--r is width / height), so rows of 3 and 4 vary in scale */
 .wall { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
 .wall-row { display: flex; gap: 16px; }
-.wall figure { position: relative; flex: var(--r) 1 0; min-width: 0; margin: 0; }
-.wall img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; border-radius: 12px; background: var(--card); }
-.wall figcaption {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  max-width: calc(100% - 24px);
-  padding: 4px 12px;
-  border-radius: 16px;
-  background: #fff;
-  font-size: 13px;
-  line-height: 1.5;
-  opacity: 0;
-  transform: translateY(4px);
-  pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+.wall-row figure { position: relative; flex: var(--r) 1 0; min-width: 0; margin: 0; }
+.wall-row img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; border-radius: 12px; background: var(--card); }
+.wall-row figcaption { margin-top: 8px; font-size: 14px; line-height: 1.4; }
+.wall-row figcaption span { color: var(--muted); }
+/* with a mouse the caption is a label on the piece; touch screens show it underneath */
+@media (min-width: 861px) and (hover: hover) {
+  .wall-row figcaption {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    max-width: calc(100% - 24px);
+    margin: 0;
+    padding: 4px 12px;
+    border-radius: 16px;
+    background: #fff;
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .wall-row figure:hover figcaption,
+  .wall-row figure:focus-within figcaption { opacity: 1; transform: none; }
 }
-.wall figcaption span { color: var(--muted); }
-.wall figure:focus-within figcaption { opacity: 1; transform: none; }
-@media (hover: hover) { .wall figure:hover figcaption { opacity: 1; transform: none; } }
 @media (min-width: 861px) {
   .book { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 48px; align-items: start; }
+  .book h2 { margin-bottom: -32px; }
+  .book h2, .book .wall-row { grid-column: 1 / -1; }
   .book .embed { margin: 0; }
 }
 
@@ -467,11 +478,11 @@ main.gallery { max-width: var(--inset); }
   --hero: min(1030px, 100vw - 80px);
   width: var(--hero);
   margin-left: calc((100% - var(--hero)) / 2);
-  align-items: start;
 }
-.about-portrait { width: 100%; height: auto; aspect-ratio: 440 / 560; object-fit: cover; object-position: 50% 70%; border-radius: 16px; display: block; background: var(--card); }
+/* takes its height from the text beside it, never the other way round */
+.about-portrait { width: 100%; height: 0; min-height: 100%; object-fit: cover; object-position: 50% 70%; border-radius: 16px; display: block; background: var(--card); }
 
-.about-intro { display: flex; flex-direction: column; gap: 24px; padding-top: 8px; }
+.about-intro { display: flex; flex-direction: column; gap: 24px; align-self: start; }
 .about-intro p { margin: 0; color: var(--muted); line-height: 1.7; }
 .about-lede mark { padding: 0; background: none; color: var(--blue); }
 .about-intro .about-lede { font-size: 24px; line-height: 1.5; color: var(--text); }
@@ -495,6 +506,7 @@ main.gallery { max-width: var(--inset); }
 .about-hello a { font-size: 20px; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 @media (max-width: 860px) {
   .about-hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 32px; width: auto; margin-left: 0; }
+  .about-portrait { height: auto; min-height: 0; aspect-ratio: 440 / 560; }
   .about-rows li { grid-template-columns: 1fr; gap: 2px; }
   .about-rows .when { text-align: left; padding-top: 4px; }
   .page-title, .cs-header h1.page-title { font-size: 36px; }
@@ -615,15 +627,14 @@ main.gallery { max-width: var(--inset); }
 
 /* ================= responsive ================= */
 @media (max-width: 860px) {
-  .topbar { position: sticky; top: 0; background: var(--bg); }
   .hero { flex-direction: column; align-items: flex-start; gap: 24px; }
   .hero-art { flex: none; width: min(100%, 346px); align-self: center; }
   .hero-text { flex-shrink: 1; }
   body { font-size: 17px; }
-  .topbar, main { padding: 0 20px; }
-  .topbar { min-height: 64px; padding-top: 10px; padding-bottom: 10px; transition: min-height 0.25s ease, padding 0.25s ease; }
+  main { padding: 0 20px; }
+  .topbar { top: 8px; width: calc(100% - 16px); margin: 8px auto; min-height: 56px; padding: 6px 11px; transition: min-height 0.25s ease, padding 0.25s ease; }
   /* once scrolled, the sticky bar slims down (class set in js/navline.js) */
-  .topbar.scrolled { min-height: 52px; padding-top: 4px; padding-bottom: 4px; }
+  .topbar.scrolled { min-height: 48px; padding-top: 2px; padding-bottom: 2px; }
   /* phones: links fold into a menu under the hamburger (js/navline.js) */
   .nav-toggle { display: flex; }
   /* the menu panel stays laid out and is clipped away; opening slides it down */
@@ -632,13 +643,14 @@ main.gallery { max-width: var(--inset); }
     flex-direction: column;
     gap: 0;
     position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
+    top: calc(100% + 6px);
+    left: -1px;
+    right: -1px;
     margin: 0;
-    padding: 4px 20px 16px;
-    background: var(--bg);
-    border-bottom: 1px solid var(--line);
+    padding: 4px 11px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
     font-size: 16px;
     clip-path: inset(0 0 100% 0);
     visibility: hidden;
@@ -651,7 +663,7 @@ main.gallery { max-width: var(--inset); }
     transition: opacity 0.2s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .topbar.menu-open .topnav {
-    clip-path: inset(0 0 -1px 0);
+    clip-path: inset(0);
     visibility: visible;
     transition: clip-path 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
   }
@@ -674,10 +686,12 @@ main.gallery { max-width: var(--inset); }
   .feature-row.flip img { order: 0; }
   .feature-row img { max-width: 320px; }
   /* phones: rows wrap to two across, and an odd one out goes full width */
-  .wall, .wall-row { gap: 10px; }
+  .wall-row { gap: 10px; }
   .wall { margin-top: 16px; }
-  .wall-row { flex-wrap: wrap; }
-  .wall figure { flex-basis: calc(var(--r) * 36%); } /* by proportion, so pairs match in height */
+  .wall-row { flex-wrap: wrap; row-gap: 20px; }
+  .wall { gap: 20px; }
+  .book .wall-row { margin-bottom: 24px; }
+  .wall-row figure { flex-basis: calc(var(--r) * 36%); } /* by proportion, so pairs match in height */
   .sticker { width: clamp(64px, 22%, 100px); }
   .sticker-br, .sticker-br.sticker-lg { right: -8px; bottom: -14px; }
   .project-info h2 { font-size: 24px; }
