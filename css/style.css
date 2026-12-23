@@ -76,9 +76,9 @@ mark { background: var(--accent); color: var(--text); padding: 0 6px; border-rad
   letter-spacing: 0.0175em;
   z-index: 10;
 }
-/* no border: a soft shadow lifts the card off white pages once content scrolls under it */
+/* a light grey outline once content scrolls under the bar (drawn as a ring so nothing shifts) */
 .topbar { transition: box-shadow 0.25s ease; }
-.topbar.scrolled, .topbar.menu-open { box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08); }
+.topbar.scrolled, .topbar.menu-open { box-shadow: 0 0 0 1px var(--line); }
 .brand { display: flex; align-items: center; gap: 4px; }
 .brand-mark { color: var(--blue); font-size: 14px; }
 .brand:hover { opacity: 1; }
@@ -648,8 +648,8 @@ main {
   }
   .topbar.menu-open { border-radius: 28px 28px 0 0; }
   .topbar.menu-open .topnav {
-    clip-path: inset(0 -30px -30px);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    clip-path: inset(0 -1px -1px); /* no line where the panel meets the bar */
+    box-shadow: 0 0 0 1px var(--line);
     visibility: visible;
     transition: clip-path 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
   }
