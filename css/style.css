@@ -9,6 +9,7 @@
   --blue: #526adc;        /* nav pill, role, brand flower */
   --error: #9e4a3e;
   --sans: "DM Sans", system-ui, sans-serif;
+  --top: 48px;            /* top bar to content, less the bar's 16px margin */
   --inset: 1110px;        /* body width on every page (1030 + gutters) */
 }
 
@@ -245,13 +246,12 @@ main {
     padding: 24px 28px 28px;
     border-radius: 16px;
     background: rgba(0, 0, 0, 0.5);
-    text-shadow: 0 0 4px rgba(0, 0, 0, 0.45), 0 0 14px rgba(0, 0, 0, 0.6); /* keeps the text clear of busy covers */
     opacity: 0;
     pointer-events: none; /* clicks land on the cover link underneath */
     transition: opacity 0.25s ease;
   }
   .project:hover .project-info,
-  .project:focus-within .project-info { opacity: 1; }
+  .project:has(:focus-visible) .project-info { opacity: 1; }
   .project-info h2 { justify-content: flex-start; gap: 10px; }
   .project-info h2, .project-info h2 a.accent, .project-info p, .project-info .year, .project-info .tags { color: #fff; }
   .project-info p { max-width: 75%; text-wrap: balance; }
@@ -284,7 +284,7 @@ main {
 
 /* ================= case study & inner pages ================= */
 
-.back-link { font-family: var(--sans); font-size: 16px; color: var(--muted); display: inline-block; margin: 48px 0 32px; }
+.back-link { font-family: var(--sans); font-size: 16px; color: var(--muted); display: inline-block; margin: var(--top) 0 32px; }
 
 .cs-cover { border-radius: 16px; overflow: hidden; clip-path: inset(0 round 16px); margin-bottom: 32px; background: var(--card); }
 .cs-cover img,
@@ -417,7 +417,7 @@ main {
 /* art page */
 /* gallery wall: each row fills the width at one height, pieces keep their own
    proportions (--r is width / height), so rows of 3 and 4 vary in scale */
-.wall { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+.wall { display: flex; flex-direction: column; gap: 16px; padding-top: var(--top); }
 .wall-row { display: flex; gap: 16px; }
 .wall-row figure { position: relative; flex: var(--r) 1 0; min-width: 0; margin: 0; }
 .wall-row img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; border-radius: 12px; background: var(--card); }
@@ -454,7 +454,7 @@ main {
 
 /* about page */
 .about-hero {
-  padding-top: 72px;
+  padding-top: var(--top);
   display: grid;
   grid-template-columns: minmax(0, 460fr) minmax(0, 506fr);
   gap: 64px;
@@ -485,7 +485,7 @@ main {
 .about-hello { margin-top: 72px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; }
 .about-hello a { font-size: 20px; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 @media (max-width: 860px) {
-  .about-hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 32px; }
+  .about-hero { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .about-portrait { height: auto; min-height: 0; aspect-ratio: 440 / 560; }
   .about-rows li { grid-template-columns: 1fr; gap: 2px; }
   .about-rows .when { text-align: left; padding-top: 4px; }
@@ -610,6 +610,7 @@ main {
 
 /* ================= responsive ================= */
 @media (max-width: 860px) {
+  :root { --top: 24px; }
   .hero { flex-direction: column; align-items: flex-start; gap: 24px; }
   .hero-art { flex: none; width: min(100%, 346px); align-self: center; }
   .hero-text { flex-shrink: 1; }
@@ -671,7 +672,6 @@ main {
   .feature-row img { max-width: 320px; }
   /* phones: rows wrap to two across, and an odd one out goes full width */
   .wall-row { gap: 10px; }
-  .wall { margin-top: 16px; }
   .wall-row { flex-wrap: wrap; row-gap: 20px; }
   .wall { gap: 20px; }
   .book .wall-row { margin-bottom: 24px; }
