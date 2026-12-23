@@ -32,6 +32,15 @@
   }, 2400);
 })();
 
+// ---- cat: tap to show or hide the chat bubble (hover handles it with a mouse) ----
+(function () {
+  const cat = document.querySelector(".hero-art");
+  if (!cat) return;
+  cat.addEventListener("click", (e) => {
+    if (e.pointerType !== "mouse") cat.classList.toggle("talking");
+  });
+})();
+
 // ---- stickers: pop on tap (touch devices have no hover) ----
 document.querySelectorAll(".sticker").forEach((sticker) => {
   sticker.addEventListener("pointerdown", (e) => {
