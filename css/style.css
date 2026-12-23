@@ -152,13 +152,14 @@ main {
 }
 .hero-meta { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 18px; line-height: 1.5; color: var(--muted); }
 .hero-meta .logo { display: inline-block; height: 20px; width: auto; vertical-align: -3px; margin: 0 2px; }
-.hero-meta img[src*="synopsys"] { border-radius: 4px; }
-.hero-meta .nowrap { white-space: nowrap; }
+/* logos in black and white: the tile keeps its white S, the M goes solid black */
+.hero-meta img[src*="synopsys"] { border-radius: 4px; filter: grayscale(1) contrast(4) brightness(0.9); }
+.hero-meta img[src*="umich"] { filter: brightness(0); }
 .hero-meta a { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .hero-status { margin: 0; font-family: var(--sans); font-size: 13px; color: var(--muted); }
 
-/* the desktop hero is just the intro and the drawing; the details stay on phones */
-@media (min-width: 861px) { .hero-meta, .hero-status { display: none; } }
+/* "open to chatting" only shows on phones */
+@media (min-width: 861px) { .hero-status { display: none; } }
 /* cat drawing: the chat bubble is its own layer, shown on hover */
 .hero-art { position: relative; flex: 0 1 346px; min-width: 0; }
 .hero-art img { display: block; width: 100%; height: auto; }
