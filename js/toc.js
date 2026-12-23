@@ -20,14 +20,26 @@
     links.set(s.id, a);
   });
 
-  nav.appendChild(ul);
+  const mark = document.createElement("span");
+  mark.className = "toc-mark";
+  mark.setAttribute("aria-hidden", "true");
+  mark.textContent = "✿";
+  nav.append(mark, ul);
   document.body.appendChild(nav);
 
   function setActive(id) {
     links.forEach((a) => a.classList.remove("active"));
     const a = links.get(id);
-    if (a) a.classList.add("active");
+    if (!a) return;
+    a.classList.add("active");
+    place();
   }
+  function place() {
+    const a = nav.querySelector(".active");
+    if (a) mark.style.transform = "translateY(" + a.offsetTop + "px)";
+  }
+  // labels can move when the font loads or the card wraps
+  new ResizeObserver(place).observe(ul);
 
   const visible = new Map();
   const io = new IntersectionObserver(
