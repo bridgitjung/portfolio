@@ -38,7 +38,7 @@ function gatePage(wrong) {
   <title>Ansys Discovery — bridgit jung</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="icon" type="image/png" href="/assets/brand/favicon-rounded.png" />
   <style>
@@ -48,15 +48,15 @@ function gatePage(wrong) {
     .gate form { display: flex; gap: 10px; flex-wrap: wrap; }
     .gate input { flex: 1 1 200px; min-width: 0; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--text); }
     .gate input:focus { outline: 2px solid var(--text); outline-offset: 1px; }
-    .gate button { font-family: var(--mono); font-size: 14px; padding: 12px 18px; border: 0; border-radius: 10px; background: var(--text); color: var(--bg); cursor: pointer; }
-    .gate .gate-error { color: var(--coral-dkr); font-family: var(--mono); font-size: 13px; margin: 12px 0 0; }
-    .gate .gate-note { font-family: var(--mono); font-size: 13px; margin-top: 28px; }
+    .gate button { font-family: var(--sans); font-size: 14px; padding: 12px 18px; border: 0; border-radius: 10px; background: var(--text); color: var(--bg); cursor: pointer; }
+    .gate .gate-error { color: var(--error); font-family: var(--sans); font-size: 13px; margin: 12px 0 0; }
+    .gate .gate-note { font-family: var(--sans); font-size: 13px; margin-top: 28px; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="/" aria-label="bridgit jung, home">
-      <span aria-hidden="true">✿</span>
+      <span class="brand-mark" aria-hidden="true">✿</span>
       <span>bridgit jung</span>
     </a>
     <nav class="topnav" aria-label="Main">

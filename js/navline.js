@@ -1,4 +1,4 @@
-// Nav underline that slides from the last page's link to this page's link
+// Nav pill that slides from the last page's link to this page's link
 (function () {
   const nav = document.querySelector(".topnav");
   const current = nav && nav.querySelector('[aria-current="page"]');
@@ -12,21 +12,22 @@
   nav.classList.add("has-line");
 
   function spot(a) {
-    return { x: a.offsetLeft, y: a.offsetTop + a.offsetHeight + 2, w: a.offsetWidth };
+    return { x: a.offsetLeft, y: a.offsetTop, w: a.offsetWidth, h: a.offsetHeight };
   }
   function draw(s) {
     line.style.transform = "translate(" + s.x + "px, " + s.y + "px)";
     line.style.width = s.w + "px";
+    line.style.height = s.h + "px";
   }
 
-  // start where the underline was on the previous page, then slide over
+  // start where the pill was on the previous page, then slide over
   let from = null;
   try {
     from = JSON.parse(sessionStorage.getItem(KEY));
     sessionStorage.removeItem(KEY);
   } catch (e) {}
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (from && !reduce) {
+  if (from && from.h && !reduce) {
     draw(from);
     void line.offsetWidth; // commit the start position before animating
     line.classList.add("slide");
