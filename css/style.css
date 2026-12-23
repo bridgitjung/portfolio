@@ -19,7 +19,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 104px; /* clears the sticky 
   html { scroll-behavior: auto; }
   .reveal { transition: none !important; transform: none !important; opacity: 1 !important; }
   body, .sticker.pop { animation: none !important; }
-  .nav-line, .hero-bubble, .project-info, .toc-mark { transition: none !important; }
+  .nav-line, .hero-bubble, .project-info, .project-media::after, .project-media img, .project-media video, .toc-mark { transition: none !important; }
 }
 
 @keyframes page-fade-in { from { opacity: 0; } to { opacity: 1; } }
@@ -245,8 +245,6 @@ main {
     justify-content: center;
     gap: 0;
     padding: 24px;
-    border-radius: 16px;
-    background: rgba(0, 0, 0, 0.75);
     text-align: center;
     opacity: 0;
     pointer-events: none; /* clicks land on the cover link underneath */
@@ -254,6 +252,17 @@ main {
   }
   .project:hover .project-info,
   .project:focus-within .project-info { opacity: 1; }
+  /* the cover turns monochrome blue: greyed and softened, then multiplied with the site blue */
+  .project-media { position: relative; }
+  .project-media::after { content: ""; position: absolute; inset: 0; background: var(--blue); mix-blend-mode: multiply; opacity: 0; transition: opacity 0.25s ease; }
+  .project-media img, .project-media video { transition: filter 0.25s ease; }
+  .project:hover .project-media::after,
+  .project:focus-within .project-media::after { opacity: 1; }
+  .project:hover .project-media :is(img, video),
+  .project:focus-within .project-media :is(img, video) { filter: grayscale(1) contrast(0.6) brightness(0.9); }
+  /* the Discovery footage is mostly dark grey, so lift it to the same blue as the rest */
+  .project:hover .project-media[href="discovery.html"] video,
+  .project:focus-within .project-media[href="discovery.html"] video { filter: grayscale(1) contrast(0.8) brightness(2.1); }
   .project-info h2 { justify-content: center; gap: 8px; }
   .project-info h2, .project-info h2 a.accent, .project-info p, .project-info .year, .project-info .tags { color: #fff; }
   .project-info p { max-width: 75%; text-wrap: balance; }
