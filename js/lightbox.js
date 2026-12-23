@@ -1,7 +1,7 @@
 // Click-to-enlarge preview for case study and art images
 (function () {
   const imgs = document.querySelectorAll(
-    ".cs-cover img, .cs img.fig, .fig-row img, .art-grid img, .feature-row img"
+    ".cs-cover img, .cs img.fig, .fig-row img, .wall img, .feature-row img"
   );
   if (!imgs.length) return;
 
