@@ -9,6 +9,7 @@
   --blue: #526adc;        /* nav pill, role, brand flower */
   --error: #9e4a3e;
   --sans: "DM Sans", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, monospace; /* section headings */
   --top: 48px;            /* top bar to content, less the bar's 16px margin */
   --inset: 1110px;        /* body width on every page (1030 + gutters) */
 }
@@ -318,13 +319,13 @@ main {
 
 .cs section { margin-top: 104px; }
 .cs h2 {
-  font-family: var(--sans);
   font-weight: 400;
-  font-size: 16px;
-  letter-spacing: 0.0175em;
-  text-transform: lowercase;
   color: var(--muted);
   margin: 0 0 12px;
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 .cs section > :nth-child(2) { margin-top: 0; }
 .cs h3 { font-size: 24px; font-weight: 500; letter-spacing: -0.015em; margin: 48px 0 12px; line-height: 1.3; }
