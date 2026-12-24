@@ -342,13 +342,23 @@ main {
 .cs img.fig,
 .cs video.fig {
   display: block;
-  width: 100%;
+  width: auto; /* natural size, capped by max-width; smaller images stay small, centred */
+  max-width: 100%;
   height: auto;
   border-radius: 16px;
-  margin: 32px 0 8px;
+  margin: 32px auto 8px;
   background: transparent;
 }
 .cs .caption { font-family: var(--sans); font-size: 12px; color: var(--muted); margin: 0 0 24px; }
+
+.cs .fig + .caption { text-align: center; }
+
+/* desktop: wide case-study images (and the cover) max out at 75% of the column, centred;
+   phones keep the full width */
+@media (min-width: 861px) {
+  .cs img.fig, .cs video.fig { max-width: 75%; }
+  .cs .fig-row, .cs .compare, .cs .cs-cover { max-width: 75%; margin-inline: auto; }
+}
 
 .fig-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
 .fig-row img { width: 100%; height: auto; border-radius: 12px; display: block; background: transparent; }
