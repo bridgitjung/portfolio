@@ -6,7 +6,7 @@
   --line: #e2e2dc;
   --card: #ebebe5;
   --accent: #dbf2fc;      /* highlight fill */
-  --blue: #526adc;        /* nav pill, role, brand flower */
+  --blue: #d4d4ce;       /* nav pill, role, brand flower */
   --error: #9e4a3e;
   --sans: "DM Sans", system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, monospace; /* section headings */
@@ -103,7 +103,7 @@ mark { background: var(--accent); color: var(--text); padding: 0 6px; border-rad
 .menu-open .nav-toggle span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
 .menu-open .nav-toggle span:nth-child(2) { opacity: 0; }
 .menu-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-.topnav a[aria-current="page"] { background: var(--blue); color: #fff; opacity: 1; }
+.topnav a[aria-current="page"] { background: var(--blue); color: var(--text); opacity: 1; }
 /* js/navline.js swaps the background for a pill that slides between pages */
 .topnav.has-line a[aria-current="page"] { background: none; }
 .nav-line { position: absolute; left: 0; top: 0; z-index: -1; border-radius: 24px; background: var(--blue); pointer-events: none; }
