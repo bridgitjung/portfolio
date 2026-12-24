@@ -55,6 +55,8 @@
   if (!bar) return;
   function update() {
     const y = window.scrollY;
+    // any scroll puts content under the sticky bar, so the outline shows right away
+    bar.classList.toggle("over", y > 0);
     if (y > 40) bar.classList.add("scrolled");
     else if (y < 8) bar.classList.remove("scrolled");
   }

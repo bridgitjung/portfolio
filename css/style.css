@@ -6,10 +6,12 @@
   --line: #e2e2dc;
   --card: #ebebe5;
   --accent: #dbf2fc;      /* highlight fill */
-  --blue: #d4d4ce;       /* nav pill, role, brand flower */
+  --blue: #d4d4ce;       /* nav pill, brand flower */
+  --gray: #8c8c86;        /* gray text: role, about highlight, active toc and menu link */
   --error: #9e4a3e;
   --sans: "DM Sans", system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, monospace; /* section headings */
+  /* type: font sizes follow the Material 3 type scale (11 12 14 16 22 24 28 32 36 45 57) */
   --top: 48px;            /* top bar to content, less the bar's 16px margin */
   --inset: 1110px;        /* body width on every page (1030 + gutters) */
 }
@@ -33,7 +35,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -78,7 +80,7 @@ mark { background: var(--accent); color: var(--text); padding: 0 6px; border-rad
 }
 /* a light grey outline once content scrolls under the bar (drawn as a ring so nothing shifts) */
 .topbar { transition: box-shadow 0.25s ease; }
-.topbar.scrolled, .topbar.menu-open { box-shadow: 0 0 0 1px var(--line); }
+.topbar.over, .topbar.menu-open { box-shadow: 0 0 0 1px var(--line); }
 .brand { display: flex; align-items: center; gap: 4px; }
 .brand-mark { color: var(--blue); font-size: 14px; }
 .brand:hover { opacity: 1; }
@@ -143,7 +145,7 @@ main {
   display: inline-block;
   padding: 0;
   background: none;
-  color: var(--blue);
+  color: var(--gray);
   white-space: nowrap;
   vertical-align: bottom;
   transition: width 0.35s ease;
@@ -160,7 +162,7 @@ main {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-.hero-meta { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 18px; line-height: 1.5; color: var(--muted); }
+.hero-meta { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.5; color: var(--muted); }
 .hero-meta .logo { display: inline-block; height: 18px; width: auto; vertical-align: -2px; margin: 0 2px; }
 /* logos in black and white: the tile keeps its white S, the M goes solid black */
 .hero-meta img[src*="synopsys"] { border-radius: 4px; filter: grayscale(1) contrast(4) brightness(0.9); }
@@ -179,7 +181,7 @@ main {
   transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .hero-art.talking .hero-bubble { opacity: 1; transform: none; }
-@media (hover: hover) { .hero-art:hover .hero-bubble { opacity: 1; transform: none; } }
+@media (hover: hover) { .hero-art:hover:not(.hushed) .hero-bubble { opacity: 1; transform: none; } }
 
 /* ---- projects ---- */
 .projects {
@@ -219,8 +221,8 @@ main {
 }
 .project-info h2 a.accent { color: var(--text); text-decoration: none; }
 .project-info h2 a.accent:hover { text-decoration: underline; }
-.year { font-family: var(--sans); font-size: 13px; font-weight: 400; color: var(--muted); }
-.project-info p { margin: 0; font-size: 17px; color: var(--muted); }
+.year { font-family: var(--sans); font-size: 12px; font-weight: 400; color: var(--muted); }
+.project-info p { margin: 0; font-size: 16px; color: var(--muted); }
 
 .tags {
   list-style: none;
@@ -262,7 +264,7 @@ main {
 }
 
 /* ---- say hello (about) ---- */
-.contact-title { margin: 0; font-size: 56px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; }
+.contact-title { margin: 0; font-size: 57px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; }
 
 /* ---- footer ---- */
 .site-footer {
@@ -295,7 +297,7 @@ main {
 .cs-header { padding-top: 0; }
 /* "Project: what it does" as one running title, the name lighter */
 .cs-header h1 {
-  font-size: clamp(34px, 4vw, 48px);
+  font-size: clamp(36px, 4vw, 45px);
   font-weight: 400;
   letter-spacing: -0.03em;
   line-height: 1.12;
@@ -303,8 +305,8 @@ main {
   text-wrap: balance;
 }
 .cs-name { color: #8c8c87; }
-.cs-header > p { color: var(--muted); font-size: 20px; }
-.cs-kicker { font-family: var(--sans); font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+.cs-header > p { color: var(--muted); font-size: 22px; }
+.cs-kicker { font-family: var(--sans); font-size: 12px; color: var(--muted); margin: 0 0 12px; }
 .cs-header .tags { margin: 0 0 20px; }
 .cs-meta {
   font-size: 16px;
@@ -346,7 +348,7 @@ main {
   margin: 32px 0 8px;
   background: transparent;
 }
-.cs .caption { font-family: var(--sans); font-size: 13px; color: var(--muted); margin: 0 0 24px; }
+.cs .caption { font-family: var(--sans); font-size: 12px; color: var(--muted); margin: 0 0 24px; }
 
 .fig-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
 .fig-row img { width: 100%; height: auto; border-radius: 12px; display: block; background: transparent; }
@@ -369,7 +371,6 @@ main {
   font-family: var(--sans);
   font-size: 12px;
   letter-spacing: 0.04em;
-  text-transform: lowercase;
   color: var(--text);
   margin-bottom: 10px;
 }
@@ -381,7 +382,7 @@ main {
 .feature-row.flip { grid-template-columns: 1fr minmax(0, 320px); }
 .feature-row.flip img { order: 2; }
 .feature-row img { max-height: 400px; max-width: 100%; width: auto; height: auto; border-radius: 12px; display: block; margin-inline: auto; background: transparent; }
-.feature-row .card-label { font-size: 13px; }
+.feature-row .card-label { font-size: 12px; }
 .feature-row p { margin: 0; }
 
 .embed { position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: var(--card); margin: 24px 0; }
@@ -401,7 +402,7 @@ main {
   border: 1px solid var(--text);
   border-radius: 24px;
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text);
   text-decoration: none;
 }
@@ -452,7 +453,7 @@ main {
 }
 
 /* page headings (play, about): same style as the play page design */
-.page-title, .cs-header h1.page-title { font-size: 44px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; margin: 0; }
+.page-title, .cs-header h1.page-title { font-size: 45px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; margin: 0; }
 
 /* about page */
 .about-hero {
@@ -466,7 +467,7 @@ main {
 
 .about-intro { display: flex; flex-direction: column; gap: 24px; align-self: start; }
 .about-intro p { margin: 0; color: var(--muted); line-height: 1.7; }
-.about-lede mark { padding: 0; background: none; color: var(--blue); }
+.about-lede mark { padding: 0; background: none; color: var(--gray); }
 .about-intro .about-lede { font-size: 24px; line-height: 1.5; color: var(--text); }
 .about-intro a { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .about-rows { list-style: none; margin: 0; padding: 0; }
@@ -477,15 +478,15 @@ main {
   gap: 8px 24px;
   padding: 16px 0;
   margin: 0;
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.5;
 }
 .about-rows li:first-child { padding-top: 0; }
 .about-rows .org { color: var(--muted); }
 .about-rows .org a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.about-rows .when { font-family: var(--sans); font-size: 13px; color: var(--muted); text-align: right; padding-top: 3px; }
+.about-rows .when { font-family: var(--sans); font-size: 12px; color: var(--muted); text-align: right; padding-top: 3px; }
 .about-hello { margin-top: 72px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; }
-.about-hello a { font-size: 20px; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.about-hello a { font-size: 22px; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 @media (max-width: 860px) {
   .about-hero { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .about-portrait { height: auto; min-height: 0; aspect-ratio: 440 / 560; }
@@ -507,7 +508,7 @@ main {
 .exp-list .role { font-weight: 500; }
 .exp-list .role em { font-style: normal; font-weight: 400; color: var(--muted); }
 .exp-list .role em a.accent { color: var(--muted); }
-.exp-list .when { font-family: var(--sans); font-size: 13px; color: var(--muted); white-space: nowrap; padding-top: 3px; }
+.exp-list .when { font-family: var(--sans); font-size: 12px; color: var(--muted); white-space: nowrap; padding-top: 3px; }
 .cs ul.tags, .cs ul.cs-meta, .cs ul.exp-list { padding-left: 0; }
 
 /* ---- project cover stickers ---- */
@@ -573,13 +574,13 @@ main {
   border-radius: 16px;
   background: var(--bg);
   font-family: var(--sans);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.4;
 }
 .toc ul { list-style: none; margin: 0; padding: 0; }
 .toc li { margin: 6px 0; }
 .toc a { color: var(--muted); display: block; transition: color 0.3s ease; }
-.toc a.active { color: var(--blue); }
+.toc a.active { color: var(--gray); }
 /* the flower slides to the current section (js/toc.js) */
 .toc-mark { position: absolute; left: 18px; top: 0; color: var(--blue); transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1); }
 @media (max-width: 1399px) { .toc { display: none; } }
@@ -599,7 +600,7 @@ main {
   border-radius: 24px;
   background: #fff;
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text);
   cursor: pointer;
   opacity: 0;
@@ -616,7 +617,7 @@ main {
   .hero { flex-direction: column; align-items: flex-start; gap: 24px; }
   .hero-art { flex: none; width: min(100%, 346px); align-self: center; }
   .hero-text { flex-shrink: 1; }
-  body { font-size: 17px; }
+  body { font-size: 16px; }
   main { padding: 0 20px; }
   .topbar { top: 8px; width: calc(100% - 16px); margin: 8px auto; min-height: 56px; padding: 6px 12px; transition: min-height 0.25s ease, padding 0.25s ease, box-shadow 0.25s ease; }
   /* once scrolled, the sticky bar slims down (class set in js/navline.js) */
@@ -659,12 +660,12 @@ main {
   .topbar.menu-open .topnav a:nth-child(3) { transition-delay: 0.06s; }
   .topbar.menu-open .topnav a:nth-child(4) { transition-delay: 0.09s; }
   .topbar.has-menu .nav-line { display: none; }
-  .topbar.has-menu .topnav a[aria-current="page"] { background: none; color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+  .topbar.has-menu .topnav a[aria-current="page"] { background: none; color: var(--gray); text-decoration: underline; text-underline-offset: 4px; }
   .hero { padding: 24px 0 16px; }
-  .hero-intro { font-size: clamp(20px, 6.2vw, 24px); }
+  .hero-intro { font-size: clamp(22px, 6.2vw, 24px); }
   .hero-meta { font-size: 16px; }
   .projects { grid-template-columns: minmax(0, 1fr); gap: 56px; padding-top: 24px; }
-  .contact-title { font-size: 40px; }
+  .contact-title { font-size: 36px; }
   .cs section { margin-top: 72px; }
   .cs .lede { font-size: 22px; }
   .fig-row, .fig-row.thirds, .feature-grid { grid-template-columns: 1fr; }

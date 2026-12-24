@@ -40,17 +40,17 @@ function gatePage(wrong) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
-  <link rel="icon" type="image/png" href="/assets/brand/favicon-rounded.png" />
+  <link rel="icon" type="image/png" href="/assets/brand/favicon-flower.png" />
   <style>
     .gate { max-width: 440px; margin: 0 auto; padding: 12vh 0 80px; }
-    .gate h1 { font-size: clamp(32px, 5vw, 44px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 12px; }
+    .gate h1 { font-size: clamp(32px, 5vw, 45px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 12px; }
     .gate p { color: var(--muted); line-height: 1.6; margin: 0 0 28px; }
     .gate form { display: flex; gap: 10px; flex-wrap: wrap; }
     .gate input { flex: 1 1 200px; min-width: 0; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--text); }
     .gate input:focus { outline: 2px solid var(--text); outline-offset: 1px; }
     .gate button { font-family: var(--sans); font-size: 14px; padding: 12px 18px; border: 0; border-radius: 10px; background: var(--text); color: var(--bg); cursor: pointer; }
-    .gate .gate-error { color: var(--error); font-family: var(--sans); font-size: 13px; margin: 12px 0 0; }
-    .gate .gate-note { font-family: var(--sans); font-size: 13px; margin-top: 28px; }
+    .gate .gate-error { color: var(--error); font-family: var(--sans); font-size: 12px; margin: 12px 0 0; }
+    .gate .gate-note { font-family: var(--sans); font-size: 12px; margin-top: 28px; }
   </style>
 </head>
 <body>
