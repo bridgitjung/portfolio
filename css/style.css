@@ -196,6 +196,7 @@ main {
   clip-path: inset(0 round 16px);
 }
 .project-media:hover { opacity: 1; }
+.project-media .grayscale { filter: grayscale(1); }
 .project-media img,
 .project-media video {
   display: block;
