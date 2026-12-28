@@ -163,10 +163,6 @@ main {
   white-space: nowrap;
 }
 .hero-meta { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.5; color: var(--muted); }
-.hero-meta .logo { display: inline-block; height: 18px; width: auto; vertical-align: -2px; margin: 0 2px; }
-/* logos in black and white: the tile keeps its white S, the M goes solid black */
-.hero-meta img[src*="synopsys"] { border-radius: 4px; filter: grayscale(1) contrast(4) brightness(0.9); }
-.hero-meta img[src*="umich"] { filter: brightness(0); }
 .hero-meta a { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 /* cat drawing: the chat bubble is its own layer, shown on hover or tap */
@@ -215,7 +211,7 @@ main {
   justify-content: space-between;
   align-items: baseline;
   gap: 16px;
-  font-size: 28px;
+  font-size: 24px; /* same as phones */
   font-weight: 500;
   letter-spacing: -0.015em;
 }
@@ -280,7 +276,7 @@ main {
   letter-spacing: 0.0175em;
 }
 .site-footer p { margin: 0; }
-.footer-links { display: flex; gap: 8px; }
+.footer-links { display: flex; gap: 16px; }
 
 /* ---- slide-up reveal ---- */
 .reveal { opacity: 0; transform: translateY(24px); }
@@ -691,9 +687,8 @@ main {
   .wall-row figure { flex-basis: calc(var(--r) * 36%); } /* by proportion, so pairs match in height */
   .sticker { width: clamp(64px, 22%, 100px); }
   .sticker-br, .sticker-br.sticker-lg { right: -8px; bottom: -14px; }
-  .project-info h2 { font-size: 24px; }
   .site-footer { margin-top: 120px; padding-bottom: 40px; }
-  .footer-links { gap: 28px; }
+  .footer-links { gap: 56px; }
   .back-to-top { right: 16px; bottom: 16px; }
 }
 
